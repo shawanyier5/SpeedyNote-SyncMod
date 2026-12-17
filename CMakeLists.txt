@@ -22,6 +22,7 @@ set(SYNCMOD_SOURCES
     src/NotebookPackage.cpp
     backends/WebDavBackend.cpp
     backends/OneDriveBackend.cpp
+    backends/GitHubBackend.cpp
 )
 
 # miniz: 与上游 SpeedyNote 共用同一个 ZIP 库（MIT）
@@ -43,6 +44,7 @@ set(SYNCMOD_HEADERS
     include/SyncManager.h
     backends/WebDavBackend.h
     backends/OneDriveBackend.h
+    backends/GitHubBackend.h
 )
 
 add_library(SpeedyNoteSyncMod STATIC
