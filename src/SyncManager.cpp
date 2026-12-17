@@ -2,6 +2,7 @@
 
 #include "WebDavBackend.h"
 #include "OneDriveBackend.h"
+#include "GitHubBackend.h"
 
 #include <QDir>
 #include <QFile>
@@ -72,6 +73,14 @@ void SyncManager::rebuildBackend()
     }
     case SyncConfig::Platform::OneDrive: {
         auto* b = new OneDriveBackend(m_config, this);
+        connect(b, &SyncBackend::remoteListed, this, &SyncManager::onRemoteListed);
+        connect(b, &SyncBackend::downloaded, this, &SyncManager::onDownloaded);
+        connect(b, &SyncBackend::uploaded, this, &SyncManager::onUploaded);
+        m_backend = b;
+        break;
+    }
+    case SyncConfig::Platform::GitHub: {
+        auto* b = new GitHubBackend(m_config, this);
         connect(b, &SyncBackend::remoteListed, this, &SyncManager::onRemoteListed);
         connect(b, &SyncBackend::downloaded, this, &SyncManager::onDownloaded);
         connect(b, &SyncBackend::uploaded, this, &SyncManager::onUploaded);
