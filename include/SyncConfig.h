@@ -4,7 +4,7 @@
 // SyncConfig - 同步配置 (库 B: SpeedyNote-SyncMod)
 // ============================================================================
 // 用户可在设置面板配置：
-// - 同步平台（WebDAV / OneDrive）
+// - 同步平台（WebDAV / OneDrive / GitHub）
 // - 同步间隔（每 N 分钟，0 = 手动）
 // - 本地笔记本根目录
 // - 远端路径前缀
@@ -24,7 +24,8 @@ public:
     enum class Platform {
         Disabled = 0,
         WebDAV   = 1,
-        OneDrive = 2
+        OneDrive = 2,
+        GitHub   = 3
     };
     Q_ENUM(Platform)
 
@@ -65,6 +66,25 @@ public:
     QString onedriveLocalPath() const { return m_onedriveLocalPath; }
     void setOnedriveLocalPath(const QString& path);
 
+    // ---- GitHub 配置 ----
+    // owner：用户名或组织；repo：仓库名；branch：分支（默认 main）
+    // token：个人访问令牌（PAT），私有仓库需 repo 权限
+    // path：仓库内的子目录（如 "speedynote"），空 = 仓库根目录
+    QString githubOwner() const { return m_githubOwner; }
+    void setGithubOwner(const QString& owner);
+
+    QString githubRepo() const { return m_githubRepo; }
+    void setGithubRepo(const QString& repo);
+
+    QString githubBranch() const { return m_githubBranch; }
+    void setGithubBranch(const QString& branch);
+
+    QString githubToken() const { return m_githubToken; }
+    void setGithubToken(const QString& token);
+
+    QString githubPath() const { return m_githubPath; }
+    void setGithubPath(const QString& path);
+
     // ---- 上次同步的远端版本标识 ----
     // 远端没变就跳过拉取，避免每轮定时同步都重复导入/备份同一本书
     QString etagFor(const QString& remoteName) const;
@@ -92,6 +112,11 @@ private:
     QString m_webdavUsername;
     QString m_webdavPassword;
     QString m_onedriveLocalPath;
+    QString m_githubOwner;
+    QString m_githubRepo;
+    QString m_githubBranch = QStringLiteral("main");
+    QString m_githubToken;
+    QString m_githubPath;
 };
 
 } // namespace SyncMod
