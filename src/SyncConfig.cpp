@@ -93,6 +93,46 @@ void SyncConfig::setOnedriveLocalPath(const QString& path)
     }
 }
 
+void SyncConfig::setGithubOwner(const QString& owner)
+{
+    if (m_githubOwner != owner) {
+        m_githubOwner = owner;
+        emit changed();
+    }
+}
+
+void SyncConfig::setGithubRepo(const QString& repo)
+{
+    if (m_githubRepo != repo) {
+        m_githubRepo = repo;
+        emit changed();
+    }
+}
+
+void SyncConfig::setGithubBranch(const QString& branch)
+{
+    if (m_githubBranch != branch) {
+        m_githubBranch = branch;
+        emit changed();
+    }
+}
+
+void SyncConfig::setGithubToken(const QString& token)
+{
+    if (m_githubToken != token) {
+        m_githubToken = token;
+        emit changed();
+    }
+}
+
+void SyncConfig::setGithubPath(const QString& path)
+{
+    if (m_githubPath != path) {
+        m_githubPath = path;
+        emit changed();
+    }
+}
+
 // QSettings 的 key 不能带 '/'，远端名理论上只是文件名，这里再做一次清洗兜底
 static QString etagKey(const QString& remoteName)
 {
@@ -144,6 +184,11 @@ void SyncConfig::load()
     m_webdavUsername = m_settings.value("webdav/username", QString()).toString();
     m_webdavPassword = m_settings.value("webdav/password", QString()).toString();
     m_onedriveLocalPath = m_settings.value("onedrive/localPath", QString()).toString();
+    m_githubOwner = m_settings.value("github/owner", QString()).toString();
+    m_githubRepo = m_settings.value("github/repo", QString()).toString();
+    m_githubBranch = m_settings.value("github/branch", QStringLiteral("main")).toString();
+    m_githubToken = m_settings.value("github/token", QString()).toString();
+    m_githubPath = m_settings.value("github/path", QString()).toString();
 }
 
 void SyncConfig::save()
@@ -159,6 +204,11 @@ void SyncConfig::save()
     m_settings.setValue("webdav/username", m_webdavUsername);
     m_settings.setValue("webdav/password", m_webdavPassword);
     m_settings.setValue("onedrive/localPath", m_onedriveLocalPath);
+    m_settings.setValue("github/owner", m_githubOwner);
+    m_settings.setValue("github/repo", m_githubRepo);
+    m_settings.setValue("github/branch", m_githubBranch);
+    m_settings.setValue("github/token", m_githubToken);
+    m_settings.setValue("github/path", m_githubPath);
 
     m_settings.sync();
 }
